@@ -1,0 +1,54 @@
+@{
+    var currentController = ViewContext.RouteData.Values["controller"]?.ToString();
+    var currentAction = ViewContext.RouteData.Values["action"]?.ToString();
+    var isDashboard = currentController == "Home";
+    var isApplications = currentController == "Applications" && currentAction != "Create";
+    var isCreate = currentController == "Applications" && currentAction == "Create";
+}
+
+<!doctype html>
+<html lang="de">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - BewerbungsTracker</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body>
+    <header class="app-header">
+        <nav class="navbar app-navbar">
+            <div class="container">
+                <a class="navbar-brand app-brand" asp-controller="Home" asp-action="Index">BewerbungsTracker</a>
+                <div class="app-nav-links">
+                    <a class="nav-link @(isDashboard ? "active" : "")" asp-controller="Home" asp-action="Index" aria-current="@(isDashboard ? "page" : null)">Dashboard</a>
+                    <a class="nav-link @(isApplications ? "active" : "")" asp-controller="Applications" asp-action="Index" aria-current="@(isApplications ? "page" : null)">Bewerbungen</a>
+                    <a class="btn btn-primary app-nav-action @(isCreate ? "active" : "")" asp-controller="Applications" asp-action="Create">Neue Bewerbung</a>
+                    <partial name="_LoginPartial" />
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main class="container py-4 py-lg-5">
+        @if (TempData["SuccessMessage"] is string successMessage)
+        {
+            <div class="alert alert-success alert-dismissible fade show app-alert" role="alert">
+                @successMessage
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Schließen"></button>
+            </div>
+        }
+
+        @RenderBody()
+    </main>
+
+    <footer class="app-footer">
+        <div class="container small">
+            BewerbungsTracker · Portfolio-Projekt für Bewerbungsmanagement
+        </div>
+    </footer>
+
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

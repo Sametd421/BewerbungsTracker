@@ -1,0 +1,41 @@
+@model Application
+
+<div asp-validation-summary="ModelOnly" class="text-danger mb-3" role="alert"></div>
+
+<div class="row g-3">
+    <div class="col-md-6">
+        <label asp-for="CompanyName" class="form-label"></label>
+        <input asp-for="CompanyName" class="form-control" autocomplete="organization" placeholder="z. B. Muster GmbH" />
+        <span asp-validation-for="CompanyName" class="text-danger small"></span>
+    </div>
+
+    <div class="col-md-6">
+        <label asp-for="Position" class="form-label"></label>
+        <input asp-for="Position" class="form-control" autocomplete="organization-title" placeholder="z. B. Softwareentwickler .NET" />
+        <span asp-validation-for="Position" class="text-danger small"></span>
+    </div>
+
+    <div class="col-md-4">
+        <label asp-for="Status" class="form-label"></label>
+        <select asp-for="Status" class="form-select" asp-items="Html.GetEnumSelectList<ApplicationStatus>()"></select>
+        <span asp-validation-for="Status" class="text-danger small"></span>
+    </div>
+
+    <div class="col-md-4">
+        <label asp-for="ApplicationDate" class="form-label"></label>
+        <input asp-for="ApplicationDate" asp-format="{0:yyyy-MM-dd}" class="form-control" />
+        <span asp-validation-for="ApplicationDate" class="text-danger small"></span>
+    </div>
+
+    <div class="col-md-4">
+        <label asp-for="ContactPerson" class="form-label"></label>
+        <input asp-for="ContactPerson" class="form-control" autocomplete="name" placeholder="Optional" />
+        <span asp-validation-for="ContactPerson" class="text-danger small"></span>
+    </div>
+
+    <div class="col-12">
+        <label asp-for="Notes" class="form-label"></label>
+        <textarea asp-for="Notes" class="form-control" rows="6" placeholder="Gesprächsnotizen, nächste Schritte oder relevante Links"></textarea>
+        <span asp-validation-for="Notes" class="text-danger small"></span>
+    </div>
+</div>

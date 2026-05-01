@@ -1,0 +1,17 @@
+@model ErrorViewModel
+
+@{
+    ViewData["Title"] = "Fehler";
+}
+
+<section class="page-heading">
+    <h1>Fehler</h1>
+    <p class="text-body-secondary mb-0">Die Anfrage konnte nicht verarbeitet werden.</p>
+</section>
+
+@if (Model.ShowRequestId)
+{
+    <p class="small text-body-secondary">
+        Anfrage-ID: <code>@Model.RequestId</code>
+    </p>
+}

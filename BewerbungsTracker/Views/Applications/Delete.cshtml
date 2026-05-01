@@ -1,0 +1,38 @@
+@model Application
+
+@{
+    ViewData["Title"] = "Bewerbung löschen";
+}
+
+<section class="page-heading">
+    <p class="eyebrow mb-2">Löschen</p>
+    <h1>Bewerbung löschen</h1>
+</section>
+
+<section class="content-panel">
+    <div class="alert alert-warning border-0 border-start border-4 border-warning" role="alert">
+        Bitte bestätige, dass diese Bewerbung dauerhaft gelöscht werden soll.
+    </div>
+
+    <dl class="row detail-list">
+        <dt class="col-sm-3">Firma</dt>
+        <dd class="col-sm-9 table-text">@Model.CompanyName</dd>
+
+        <dt class="col-sm-3">Position</dt>
+        <dd class="col-sm-9 table-text">@Model.Position</dd>
+
+        <dt class="col-sm-3">Status</dt>
+        <dd class="col-sm-9">
+            <span class="badge @Model.Status.GetBadgeClass()">@Model.Status.GetDisplayName()</span>
+        </dd>
+
+        <dt class="col-sm-3">Bewerbungsdatum</dt>
+        <dd class="col-sm-9">@Model.ApplicationDate.ToString("dd.MM.yyyy")</dd>
+    </dl>
+
+    <form asp-action="Delete" asp-route-id="@Model.Id" method="post" class="d-flex flex-column flex-sm-row gap-2 mt-4">
+        <input type="hidden" asp-for="Id" />
+        <button type="submit" class="btn btn-danger">Bewerbung löschen</button>
+        <a class="btn btn-outline-secondary" asp-action="Index">Abbrechen</a>
+    </form>
+</section>

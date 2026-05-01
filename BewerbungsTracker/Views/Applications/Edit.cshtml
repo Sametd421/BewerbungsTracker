@@ -1,0 +1,26 @@
+@model Application
+
+@{
+    ViewData["Title"] = "Bewerbung bearbeiten";
+}
+
+<section class="page-heading">
+    <p class="eyebrow mb-2">Bearbeiten</p>
+    <h1>Bewerbung bearbeiten</h1>
+</section>
+
+<section class="content-panel form-panel">
+    <form asp-action="Edit" asp-route-id="@Model.Id" method="post">
+        <input type="hidden" asp-for="Id" />
+        <partial name="_ApplicationForm" model="Model" />
+
+        <div class="d-flex flex-column flex-sm-row gap-2 mt-4">
+            <button type="submit" class="btn btn-primary">Änderungen speichern</button>
+            <a class="btn btn-outline-secondary" asp-action="Index">Abbrechen</a>
+        </div>
+    </form>
+</section>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

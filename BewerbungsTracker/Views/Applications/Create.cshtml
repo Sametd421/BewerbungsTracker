@@ -1,0 +1,25 @@
+@model Application
+
+@{
+    ViewData["Title"] = "Bewerbung erstellen";
+}
+
+<section class="page-heading">
+    <p class="eyebrow mb-2">Neu</p>
+    <h1>Bewerbung erstellen</h1>
+</section>
+
+<section class="content-panel form-panel">
+    <form asp-action="Create" method="post">
+        <partial name="_ApplicationForm" model="Model" />
+
+        <div class="d-flex flex-column flex-sm-row gap-2 mt-4">
+            <button type="submit" class="btn btn-primary">Bewerbung speichern</button>
+            <a class="btn btn-outline-secondary" asp-action="Index">Abbrechen</a>
+        </div>
+    </form>
+</section>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
